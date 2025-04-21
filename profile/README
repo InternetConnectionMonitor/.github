@@ -3,12 +3,14 @@
 🎯 ICM IS THE BEST FOR
 ⭐️ Recording and analyzing outages of Internet connection
 ⭐️ Displaying your public IP
+⭐️ Measuring latency (ping)
 ⭐️ Verifying ISP/provider issues
 ⭐️ Verifying some router/modem/hardware issues
 
 💻 FEATURES
 ✅ Precise connectivity test with configurable testing interval
-✅ Latency measurement
+✅ Customizable ping URL
+✅ Latency (ping) measurement
 ✅ Show public IP address
 ✅ Detect when Internet doesn't work over operating Wi-Fi or Ethernet
 ✅ Disconnects, availability and downtime stats
@@ -18,15 +20,16 @@
 ✅ Light and dark themes support
 ✅ Adjustable icons and sounds
 
-🚀 NEW IN ICM v5.2
-➕ Show public IP address
-➕ On/Off switch to turn the monitoring off
-➕ Sound themes
-➕ Stats break-down: Today / 7 days / 30 days / All time
+🚀 NEW IN ICM v6.0
+➕ Customizable ping URL
+➕ Reduced traffic consumption
 
 👓 FAQ 🌎 https://internetmon.org/#faq
 Q: Where is the extension icon?
 A: At some point Google Chrome changed the way extensions are displayed. You need to click on the puzzle icon to the right of the address bar and then pin Internet Connection Monitor
+
+Q: How to request a new feature or report an issue?
+A: Go to https://bit.ly/icm-discussions and start a new discussion
 
 Q: What exactly can be monitored?
 A: The extension monitors the Internet connection and reports 3 statuses:
@@ -35,13 +38,16 @@ A: The extension monitors the Internet connection and reports 3 statuses:
   🔴 Offline or "No Internet connection": Internet disconnected. LAN (Wi-Fi/Ethernet) may work or not, but Internet itself is unavailable
 
 Q: How does the extension test the connectivity?
-A: The extension uses a combination of Chrome internal API and pinging Google servers via https (port 443). It does not expose any open ports or something else that could compromise user's security
+A: The extension uses a combination of Chrome internal API and pinging servers via HTTP(s) URL. It does not expose any open ports or something else that could compromise user's security
+
+Q: Can I set a custom ping URL?
+A: Yes, you can. Besides a predefined list of URLs, you can set a custom ping URL to test the connectivity. You can change the ping URL in the extension Settings popup
 
 Q: What is the testing interval?
-A: How frequently to ping Google servers to determine the status of Internet connection. The option is configurable: check very 1, 2, 3 or 5 seconds
+A: You can set the testing interval to check the connectivity every 1, 2, 3 or 5 seconds
 
 Q: Does this extension have access to my browsing history, etc?
-A: It does NOT. Moreover, it does not require any special access at all (you can notice that other extensions ask you to give them some permissions during the installation process)
+A: It does NOT. Moreover, it does not require any permissions at all
 
 Q: Does this extension record my IP address or something else?
 A: It does NOT. The extension uses https://www.ipify.org API to get the public IP address. Read the Privacy Policy to get a better perspective on your data's privacy: https://internetmon.org/privacy-policy.html
@@ -55,14 +61,17 @@ A: Not, it will not. You need to have a Chrome window open to track your connect
 Q: Will it work if computer is in sleep?
 A: Yes, it should work, but the mechanism of tracking the disconnects while the computer is in sleep has not been thoroughly tested. Macs, for example, wake up every couple minutes and ICM checks the connection. But do not rely on precise measurement during the computer sleep, keep the computer running. Alternatively, use Realtime monitor feature inside ICM to check what's going on. Access it via main extension popup
 
-Q: Can you use it on Microsoft EDGE, Brave or Chromium?
-A: Yes, you can. It works on all Chromium-based browsers
+Q: Can you use it on Microsoft EDGE, Brave, Arc or other Chromium-based browsers?
+A: Yes, you can. It works on all Chromium-based browsers which support running of Chrome extensions
 
 Q: Is there a Firefox extension?
-A: Currently, only Google Chrome and Microsoft EDGE are supported. There is a feature request 🌎 https://bit.ly/icm-firefox to implement the Firefox version. Vote for it if you want to speed up the development
+A: Currently, only Google Chrome and Microsoft EDGE are supported. There is a feature request 🌎 https://bit.ly/icm-firefox-ext to implement the Firefox version. Vote for it if you want to speed up the development
 
 Q: Can you give an advice on how to improve Internet connection overall?
 A: Read the article about the 3 primary reasons of Internet connection issues 🌎 https://bit.ly/icm-improve-conn
+
+Q: ICM shows Offline even when Internet is connected. How to fix?
+A: Most likely it is caused by another extension or software (anti viruses, ad blockers, malware scanners, etc) blocking the monitoring. For example, Malwarebytes Browser Guard blocks all ICM connections to Google. Read how to fix 🌎 https://bit.ly/icm-offline
 
 ✨ Icons by svgrepo.com
 🔊 Sounds by pixabay.com
