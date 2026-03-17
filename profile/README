@@ -20,16 +20,18 @@
 ✅ Light and dark themes support
 ✅ Adjustable icons and sounds
 
-🚀 NEW IN ICM v6.0
-➕ Customizable ping URL
-➕ Reduced traffic consumption
+🚀 NEW IN ICM v6.1
+➕ Backup and restore connection log to JSON
+➕ Icon overlay with latency, disconnects and availability
+➕ Insights for disconnects and availability against hour-of-day and day-of-week
+➕ Refreshed the UI look and feel and made some minor UX improvements
 
 👓 FAQ 🌎 https://internetmon.org/#faq
 Q: Where is the extension icon?
 A: At some point Google Chrome changed the way extensions are displayed. You need to click on the puzzle icon to the right of the address bar and then pin Internet Connection Monitor
 
 Q: How to request a new feature or report an issue?
-A: Go to https://bit.ly/icm-discussions and start a new discussion
+A: Go to https://internetmon.org/support and start a new discussion
 
 Q: What exactly can be monitored?
 A: The extension monitors the Internet connection and reports 3 statuses:
@@ -65,16 +67,15 @@ Q: Can you use it on Microsoft EDGE, Brave, Arc or other Chromium-based browsers
 A: Yes, you can. It works on all Chromium-based browsers which support running of Chrome extensions
 
 Q: Is there a Firefox extension?
-A: Currently, only Google Chrome and Microsoft EDGE are supported. There is a feature request 🌎 https://bit.ly/icm-firefox-ext to implement the Firefox version. Vote for it if you want to speed up the development
+A: Currently, only Google Chrome and Microsoft EDGE are supported. There is a feature request 🌎 https://internetmon.org/firefox to implement the Firefox version. Vote for it if you want to speed up the development
 
 Q: Can you give an advice on how to improve Internet connection overall?
-A: Read the article about the 3 primary reasons of Internet connection issues 🌎 https://bit.ly/icm-improve-conn
+A: Read the article about the 3 primary reasons of Internet connection issues 🌎 https://internetmon.org/3-primary-reasons-of-poor-internet-connection.html
 
 Q: ICM shows Offline even when Internet is connected. How to fix?
-A: Most likely it is caused by another extension or software (anti viruses, ad blockers, malware scanners, etc) blocking the monitoring. For example, Malwarebytes Browser Guard blocks all ICM connections to Google. Read how to fix 🌎 https://bit.ly/icm-offline
+A: Most likely it is caused by another extension or software (anti viruses, ad blockers, malware scanners, etc) blocking the monitoring. For example, Malwarebytes Browser Guard blocks all ICM connections to Google. Read how to fix 🌎 https://internetmon.org/offline-fix
 
 ✨ Icons by svgrepo.com
 🔊 Sounds by pixabay.com
 🕊️ Stay up-to-date: https://twitter.com/icm_hq
-🐞 Support hub: https://bit.ly/icm-discussions
-📩 Contact: internetmonit@gmail.com
+🐞 Support hub: https://internetmon.org/support
