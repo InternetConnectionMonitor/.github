@@ -1,4 +1,5 @@
 📡 Internet Connection Monitor aka ICM for Google Chrome
+👥 200,000+ people use ICM
 
 🎯 ICM IS THE BEST FOR
 ⭐️ Recording and analyzing outages of Internet connection
@@ -11,8 +12,8 @@
 ✅ Precise connectivity test with configurable testing interval
 ✅ Customizable ping URL
 ✅ Latency (ping) measurement
-✅ Show public IP address
-✅ Detect when Internet doesn't work over operating Wi-Fi or Ethernet
+✅ Show public IP address and the country flag
+✅ Detect when Internet doesn't work even though Wi-Fi or Ethernet is connected
 ✅ Disconnects, availability and downtime stats
 ✅ Play sound when connection goes online or offline
 ✅ Events log with CSV and PDF export
@@ -20,11 +21,13 @@
 ✅ Light and dark themes support
 ✅ Adjustable icons and sounds
 
-🚀 NEW IN ICM v6.1
-➕ Backup and restore connection log to JSON
-➕ Icon overlay with latency, disconnects and availability
-➕ Insights for disconnects and availability against hour-of-day and day-of-week
-➕ Refreshed the UI look and feel and made some minor UX improvements
+🚀 NEW IN ICM v6.3
+➕ On managed Google Workspace accounts, admins can set the ping URL and interval, or install ICM turned off
+➕ Option to show the icon's latency without the "ms" label
+➕ Separate log options to hide "No data" periods and to show "Wi-Fi/LAN OK" outages apart from "Offline"
+➕ Country flag next to your IP address, and a new icon theme that shows it
+➕ Filter the log by status or date, sort it by time or duration, smooth even with years of history
+➕ The realtime monitor now keeps 24 hours of checks instead of 3, and scrolls smoothly
 
 👓 FAQ 🌎 https://internetmon.org/#faq
 Q: Where is the extension icon?
@@ -33,14 +36,15 @@ A: At some point Google Chrome changed the way extensions are displayed. You nee
 Q: How to request a new feature or report an issue?
 A: Go to https://internetmon.org/support and start a new discussion
 
-Q: What exactly can be monitored?
-A: The extension monitors the Internet connection and reports 3 statuses:
+Q: What are the connection statuses?
+A: The extension monitors the Internet connection and reports 4 statuses:
   🟢 Online: Internet connected
   🟠 Connection issues or "No Internet connection. Wi-Fi/LAN OK": if Chrome itself cannot properly determine whether Internet connection is down while you're connected to LAN (Wi-Fi/Ethernet) - this status will popup. Most likely, your LAN (Wi-Fi/Ethernet) is connected, but there is no Internet connection behind it. In most cases, it is ISP/provider issue
   🔴 Offline or "No Internet connection": Internet disconnected. LAN (Wi-Fi/Ethernet) may work or not, but Internet itself is unavailable
+  ⚫ No data: the computer was asleep or shut down, or monitoring was turned off. These gaps are excluded from availability and downtime statistics, so they never count against your uptime
 
 Q: How does the extension test the connectivity?
-A: The extension uses a combination of Chrome internal API and pinging servers via HTTP(s) URL. It does not expose any open ports or something else that could compromise user's security
+A: The extension uses a combination of Chrome internal API and pinging a server over HTTP(S), Google's by default. It does not expose any open ports or something else that could compromise user's security
 
 Q: Can I set a custom ping URL?
 A: Yes, you can. Besides a predefined list of URLs, you can set a custom ping URL to test the connectivity. You can change the ping URL in the extension Settings popup
@@ -48,34 +52,39 @@ A: Yes, you can. Besides a predefined list of URLs, you can set a custom ping UR
 Q: What is the testing interval?
 A: You can set the testing interval to check the connectivity every 1, 2, 3 or 5 seconds
 
-Q: Does this extension have access to my browsing history, etc?
-A: It does NOT. Moreover, it does not require any permissions at all
+Q: Can I set up ICM for my whole organization?
+A: Yes, in the Google Workspace Admin console. You can install ICM turned off, so people switch it on only when they need it, and set the ping URL and testing interval for everyone. Go to Menu → Devices → Chrome → Apps & extensions → Users & browsers, click Internet Connection Monitor, enter the policy under Policy for extensions and click Save. For example: {"on": {"Value": false}, "ping_url": {"Value": "https://intranet.example.com/favicon.ico"}, "testing_interval": {"Value": 5000}}. Include only the settings you need. The testing interval is in milliseconds, from 1000 to 5000. People can't change a ping URL or testing interval set this way
 
-Q: Does this extension record my IP address or something else?
-A: It does NOT. The extension uses https://www.ipify.org API to get the public IP address. Read the Privacy Policy to get a better perspective on your data's privacy: https://internetmon.org/privacy-policy.html
+Q: Does this extension have access to my browsing history, etc?
+A: It does NOT. Moreover, it does not require any special permissions
+
+Q: Does ICM sell or send my data anywhere?
+A: No personal data is sold or sent anywhere. Your connection log, including the public IP addresses in it, stays in your browser. ICM looks up your public IP address with ipify.org to show it to you and save it in the log locally, and asks country.is which country that IP is in, to show its flag. It also sends anonymous usage statistics to Google Analytics, such as which screens were opened and daily connection totals, but they never include your IP address, your log or the websites you visit. Read the Privacy Policy: https://internetmon.org/privacy-policy
 
 Q: Can this extension measure Internet speed?
-A: It cannot. Please, use Speedtest by Ookla 🌎 https://chrome.google.com/webstore/detail/speedtest-by-ookla/pgjjikdiikihdfpoppgaidccahalehjh?hl=en
+A: Not yet. There is a feature request to add it — vote for it if you'd like to see it implemented 🌎 https://internetmon.org/speedtest
 
 Q: Will it work if Chrome is closed?
 A: Not, it will not. You need to have a Chrome window open to track your connection log. It's relatively easy to add Chrome to autostart on Windows, Mac or Linux
 
 Q: Will it work if computer is in sleep?
-A: Yes, it should work, but the mechanism of tracking the disconnects while the computer is in sleep has not been thoroughly tested. Macs, for example, wake up every couple minutes and ICM checks the connection. But do not rely on precise measurement during the computer sleep, keep the computer running. Alternatively, use Realtime monitor feature inside ICM to check what's going on. Access it via main extension popup
+A: When your computer goes to sleep or shuts down, ICM can't test the connection, so it marks that time as a separate "No data" status instead of recording false downtime. "No data" is excluded from availability and downtime statistics, so sleep never skews your uptime. When the computer wakes, monitoring resumes automatically. For continuous, precise measurement keep the computer awake, or watch live with the Realtime monitor inside ICM (open it from the main extension popup)
 
-Q: Can you use it on Microsoft EDGE, Brave, Arc or other Chromium-based browsers?
+Q: Can you use it on Microsoft Edge, Brave, Arc or other Chromium-based browsers?
 A: Yes, you can. It works on all Chromium-based browsers which support running of Chrome extensions
 
 Q: Is there a Firefox extension?
-A: Currently, only Google Chrome and Microsoft EDGE are supported. There is a feature request 🌎 https://internetmon.org/firefox to implement the Firefox version. Vote for it if you want to speed up the development
+A: Currently, only Chromium-based browsers are supported (Google Chrome, Microsoft Edge, Brave and others). There is a feature request 🌎 https://internetmon.org/firefox to implement a Firefox version. Vote for it if you want to speed up the development
 
 Q: Can you give an advice on how to improve Internet connection overall?
-A: Read the article about the 3 primary reasons of Internet connection issues 🌎 https://internetmon.org/3-primary-reasons-of-poor-internet-connection.html
+A: Read the article about the 3 primary reasons of Internet connection issues 🌎 https://internetmon.org/3-primary-reasons-of-poor-internet-connection
 
 Q: ICM shows Offline even when Internet is connected. How to fix?
 A: Most likely it is caused by another extension or software (anti viruses, ad blockers, malware scanners, etc) blocking the monitoring. For example, Malwarebytes Browser Guard blocks all ICM connections to Google. Read how to fix 🌎 https://internetmon.org/offline-fix
 
 ✨ Icons by svgrepo.com
 🔊 Sounds by pixabay.com
-🕊️ Stay up-to-date: https://twitter.com/icm_hq
+🌐 Public IP by ipify.org
+🏳️ IP country by country.is
+📣 Stay up-to-date on X: https://x.com/icm_hq
 🐞 Support hub: https://internetmon.org/support
